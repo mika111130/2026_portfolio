@@ -781,7 +781,6 @@ document.querySelectorAll('section[data-theme]').forEach(s => themeObserver.obse
     if(op.dataset.state !== 'playing') return;
     op.dataset.state = 'done';
     clearTimeout(uiTimer); clearTimeout(safety);
-    try{ localStorage.setItem(KEY, '1'); }catch(e){}
     op.classList.add('is-ending');          // video fades to black (1s)
     fadeAudio();
     setTimeout(() => {
@@ -815,10 +814,9 @@ document.querySelectorAll('section[data-theme]').forEach(s => themeObserver.obse
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && op.dataset.state === 'playing') finish(); });
   document.getElementById('replayOpening').addEventListener('click', (e) => { e.preventDefault(); play(); });
 
-  let seen = false;
-  try{ seen = localStorage.getItem(KEY) === '1'; }catch(e){}
+  // plays on every load (refresh included); skipped only for reduced-motion users
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(seen || reduce) skipAll(); else play();
+  if(reduce) skipAll(); else play();
 })();
 
 
